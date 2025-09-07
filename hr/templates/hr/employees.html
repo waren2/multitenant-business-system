@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Employees</h3>
+<form method="post">{% csrf_token %}
+  <div class="row">
+    <div class="col-md-3"><input class="form-control" name="name" placeholder="Name"></div>
+    <div class="col-md-2"><input class="form-control" name="role" placeholder="Role"></div>
+    <div class="col-md-2"><input class="form-control" name="salary" placeholder="Salary"></div>
+    <div class="col-md-3">
+      <select class="form-control" name="branch">
+        <option value="">Select branch</option>
+        {% for b in branches %}<option value="{{ b.id }}">{{ b.name }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2"><button class="btn btn-primary">Add</button></div>
+  </div>
+</form>
+
+<table class="table mt-3">
+  <thead><tr><th>Name</th><th>Role</th><th>Salary</th><th>Deductions</th><th>Loans</th><th>Net Salary</th></tr></thead>
+  <tbody>
+  {% for e in employees %}
+    <tr>
+      <td>{{ e.name }}</td>
+      <td>{{ e.role }}</td>
+      <td>{{ e.salary|floatformat:2 }}</td>
+      <td>{{ e.deductions|floatformat:2 }}</td>
+      <td>{{ e.loans|floatformat:2 }}</td>
+      <td>{{ e.net_month_salary|default:e.net_month_salary }}</td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="6">No employees</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

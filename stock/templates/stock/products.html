@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Products & Stock</h3>
+<form method="post" class="row g-2">{% csrf_token %}
+  <div class="col-md-4"><input class="form-control" name="name" placeholder="Product name"></div>
+  <div class="col-md-3"><input class="form-control" name="code" placeholder="Code"></div>
+  <div class="col-md-3"><input class="form-control" name="opening" placeholder="Opening stock" type="number"></div>
+  <div class="col-md-2"><button class="btn btn-primary">Add product</button></div>
+</form>
+
+<table class="table mt-3">
+<thead><tr><th>Name</th><th>Code</th><th>Opening</th><th>Current</th><th>Actions</th></tr></thead>
+<tbody>
+  {% for p in products %}
+  <tr>
+    <td>{{ p.name }}</td>
+    <td>{{ p.code }}</td>
+    <td>{{ p.opening_stock }}</td>
+    <td>{{ p.current_stock }}</td>
+    <td>
+      <!-- small form for transaction -->
+      <form method="post" action="{% url 'stock:stock_tx' %}" class="d-flex">
+        {% csrf_token %}
+        <input type="hidden" name="product" value="{{ p.id }}">
+        <select name="tx_type" class="form-select-sm me-1">
+          <option value="in">In</option>
+          <option value="out">Out</option>
+          <option value="sale">Sale</option>
+          <option value="transfer_in">Transfer In</option>
+          <option value="transfer_out">Transfer Out</option>
+          <option value="damage">Damage</option>
+        </select>
+        <input name="quantity" type="number" min="0" class="form-control form-control-sm me-1" style="width:100px">
+        <button class="btn btn-sm btn-secondary">Record</button>
+      </form>
+    </td>
+  </tr>
+  {% empty %}
+    <tr><td colspan="5">No products</td></tr>
+  {% endfor %}
+</tbody>
+</table>
+{% endblock %}

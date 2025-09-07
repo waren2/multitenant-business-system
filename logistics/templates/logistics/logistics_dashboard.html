@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="text-center fw-bold text-primary">🚚 Logistics Dashboard</h2>
+    <hr class="mb-4">
+
+    <!-- Summary Cards -->
+    <div class="row text-center">
+        <div class="col-md-4">
+            <div class="card shadow-lg border-0 rounded-3 bg-gradient" style="background: linear-gradient(to right, #007bff, #00c6ff); color:white;">
+                <div class="card-body">
+                    <h5>Total Freight Amount</h5>
+                    <h3>{{ total_freight|default:"0.00" }} {{ currency }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-lg border-0 rounded-3 bg-gradient" style="background: linear-gradient(to right, #ff512f, #dd2476); color:white;">
+                <div class="card-body">
+                    <h5>Total Fuel Cost</h5>
+                    <h3>{{ total_fuel|default:"0.00" }} {{ currency }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-lg border-0 rounded-3 bg-gradient" style="background: linear-gradient(to right, #11998e, #38ef7d); color:white;">
+                <div class="card-body">
+                    <h5>Net Profit</h5>
+                    <h3>{{ net_profit|default:"0.00" }} {{ currency }}</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vehicles Table -->
+    <div class="mt-5">
+        <h4 class="fw-bold">📋 Registered Vehicles</h4>
+        <table class="table table-bordered table-striped mt-3">
+            <thead class="table-dark">
+                <tr>
+                    <th>Driver</th>
+                    <th>Vehicle Reg.</th>
+                    <th>Telephone</th>
+                    <th>Total Freight</th>
+                    <th>Total Fuel</th>
+                    <th>Net Profit</th>
+                    <th>Report</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for vehicle in vehicles %}
+                <tr>
+                    <td>{{ vehicle.driver }}</td>
+                    <td>{{ vehicle.reg_number }}</td>
+                    <td>{{ vehicle.telephone }}</td>
+                    <td>{{ vehicle.total_freight }} {{ currency }}</td>
+                    <td>{{ vehicle.total_fuel }} {{ currency }}</td>
+                    <td class="fw-bold text-success">{{ vehicle.net_profit }} {{ currency }}</td>
+                    <td>
+                        <a href="{% url 'vehicle_report' vehicle.id %}" class="btn btn-sm btn-outline-primary">
+                            Download PDF
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="text-center text-muted">No vehicles registered yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
